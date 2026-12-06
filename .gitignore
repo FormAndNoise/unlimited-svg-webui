@@ -1,0 +1,21 @@
+# Dependencies & virtual environments
+node_modules/
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build outputs
+frontend/dist/
+dist/
+
+# Logs, PIDs, and local test/preview harness scripts
+*.log
+*.pid
+run-checks.ps1
+start-preview.ps1
+stop-preview.ps1
+
+# Environment & secrets
+.env
+.env.*
