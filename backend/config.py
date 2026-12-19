@@ -38,9 +38,10 @@ class Settings:
 
     @classmethod
     def from_env(cls, workspace_root: Path | None = None, data_dir: Path | None = None) -> "Settings":
+        default_root = Path(__file__).resolve().parent.parent
         root = Path(
             workspace_root
-            or os.environ.get("UNLIMITED_SVG_WORKSPACE", "/home/deploy/projects/unlimited-svg-webui")
+            or os.environ.get("UNLIMITED_SVG_WORKSPACE", str(default_root))
         ).resolve()
         d_dir = Path(
             data_dir
