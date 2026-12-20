@@ -23,9 +23,10 @@ Unlimited-SVG Web Workbench provides a local browser UI and FastAPI job server f
 
 ## How It Was Tested
 
-- **Backend unit & API suite**: 22 `pytest` tests across 4 files (`backend/tests/test_api_jobs_and_lifecycle.py`, `test_preprocess.py`, `test_security.py`, `test_xml_and_loop.py`) covering job lifecycle, preprocessing, path/ID security checks, loop detection, and XML validation.
-- **Frontend unit & type checks**: 46 Vitest tests across 4 files (`api.test.ts`, `presets.test.ts`, `streamBuffer.test.ts`, `svg.test.ts`), `npx tsc --noEmit`, and `npm run build`.
-- **Hardware validation**: Tested end-to-end on a Windows host running WSL2 (`Ubuntu-24.04`) with an NVIDIA RTX 3060 (12 GB VRAM) against `baidu/Unlimited-SVG`. *Note: live GPU inference requires installing the upstream `vLLM` or `transformers`/`torch` worker environment and downloading model weights from Hugging Face.*
+- **Automated CI checks (CPU-only)**: GitHub Actions ([CI workflow](https://github.com/FormAndNoise/unlimited-svg-webui/actions)) runs:
+  - Backend `pytest` (`backend/tests/`: 22 tests across 4 files; 21 run in CPU-only CI and 1 local-vLLM preflight test skips when `.venv-svg-vllm` is not installed).
+  - Frontend `npx tsc --noEmit`, `npm test` (46 Vitest tests across 4 files), and `npm run build`.
+- **Manual GPU hardware verification**: Tested end-to-end on a Windows host running WSL2 (`Ubuntu-24.04`) with an NVIDIA RTX 3060 (12 GB VRAM) against `baidu/Unlimited-SVG`, where all 22 backend tests including the local vLLM preflight check execute. *Note: live GPU inference requires installing the upstream `vLLM` or `transformers`/`torch` worker environment and downloading model weights from Hugging Face.*
 
 ---
 
