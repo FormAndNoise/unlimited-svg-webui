@@ -135,4 +135,7 @@ async def test_preprocess_webp_and_validation_errors(tmp_path: Path) -> None:
 
         # Empty file
         empty = await client.post(
-     
+            "/api/preprocess",
+            files={"file": ("empty.png", b"", "image/png")},
+        )
+        assert empty.status_code == 400

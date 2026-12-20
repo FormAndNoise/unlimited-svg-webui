@@ -65,4 +65,5 @@ class Settings:
             hf_sam_chunk_size=int(os.environ.get("UNLIMITED_SVG_HF_SAM_CHUNK_SIZE", "1024")),
             default_backend=default_be,  # type: ignore[arg-type]
             eager_load=os.environ.get("UNLIMITED_SVG_EAGER_LOAD", "0").lower() in ("1", "true", "yes"),
-            max_upload_bytes=int(os.environ.get("UN
+            max_upload_bytes=int(os.environ.get("UNLIMITED_SVG_MAX_UPLOAD_BYTES", str(25 * 1024 * 1024))),
+        )
