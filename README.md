@@ -1,6 +1,10 @@
+<div align="center">
+
+<img src="brand/unlimited_svg_social_preview.png" alt="Unlimited-SVG Web Workbench Social Preview Banner" width="100%" />
+
 # Unlimited-SVG Web Workbench
 
-Local web interface and GPU inference backend wrapper for Baidu's [`Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) model, tuned to run within 12 GB VRAM.
+### Local web workbench and GPU inference wrapper for Baidu's [`Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) model, tuned to run within 12 GB VRAM.
 
 By **Aarik Wells · [Form & Noise](https://github.com/FormAndNoise)**
 
@@ -9,11 +13,17 @@ By **Aarik Wells · [Form & Noise](https://github.com/FormAndNoise)**
 [![Hardware Tested](https://img.shields.io/badge/Tested-RTX%203060%2012GB%20(WSL2)-2E7D32?style=flat-square)](docs/ui_blueprint.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D45500.svg?style=flat-square)](LICENSE)
 
+</div>
+
 ---
 
 ## What It Does
 
 Unlimited-SVG Web Workbench provides a local browser UI and FastAPI job server for running Baidu's [`baidu/Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) raster-to-SVG model on consumer GPUs. It handles image preprocessing (square padding up to 2048 px), streams generated SVG tokens live over Server-Sent Events (SSE), detects degenerate token loops, validates XML output, and isolates rendered SVGs in the browser via `DOMParser` and Blob `<img>` elements.
+
+<div align="center">
+  <img src="brand/unlimited_svg_lockup_dark.png" alt="Unlimited-SVG Web Workbench Lockup" width="80%" />
+</div>
 
 ## What Works Today
 
